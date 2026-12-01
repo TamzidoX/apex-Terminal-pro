@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apex Terminal Pro — Interactive Documentation &amp; Codespaces APK Guide</title>
+  <title>Apex Terminal Pro — Official Native Android MT5 Documentation</title>
+  <meta name="description" content="Official multi-page documentation website for Apex Terminal Pro, a native Android MT5 trading terminal built with Kotlin, Jetpack Compose, and Chaquopy Python 3.13." />
   <style>
     :root {
       --bg: #0B0E14;
@@ -14,167 +15,551 @@
       --loss: #F23645;
       --primary: #2962FF;
       --purple: #8B5CF6;
+      --amber: #F59E0B;
       --text: #E6EDF3;
       --muted: #8B949E;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.6;
-      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .container { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(19, 23, 34, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--win), var(--primary));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--elevated); }
+    .nav-btn.active { color: #fff; background: var(--primary); border-color: var(--primary); }
+    .menu-toggle {
+      display: none;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .menu-toggle { display: inline-flex; align-items: center; gap: 6px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 12px 20px;
+        align-items: stretch;
+      }
+      .nav-links.open { display: flex; }
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    .section-gap { display: grid; gap: 24px; }
+
+    /* Cards & Hero */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
     }
-    .hero img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
-    .hero-body { padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .hero-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-body { padding: 24px; display: grid; gap: 16px; }
+    .hero-title { font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; }
+    .hero-sub { color: var(--muted); max-width: 780px; font-size: 15px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .badge {
-      display: inline-block;
+      font-family: monospace;
+      font-size: 12px;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 12px;
-      font-family: monospace;
-      background: rgba(8,153,129,0.18);
-      color: var(--win);
-      border: 1px solid var(--win);
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      background: var(--elevated);
-      color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 13px;
+      background: var(--elevated);
+      color: var(--text);
     }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .panel {
+    .badge.green { border-color: rgba(8,153,129,0.5); color: var(--win); background: rgba(8,153,129,0.12); }
+    .badge.blue { border-color: rgba(41,98,255,0.5); color: #6B9BFF; background: rgba(41,98,255,0.12); }
+    .badge.purple { border-color: rgba(139,92,246,0.5); color: #B695FF; background: rgba(139,92,246,0.12); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-elevated { background: var(--elevated); color: var(--text); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+
+    .shot-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 16px;
+      text-align: center;
+      display: grid;
+      gap: 10px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
-    .preview-img { width: 100%; max-width: 320px; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 0 auto; }
+    .shot-card img {
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .caption { font-size: 12px; color: var(--muted); }
+
+    /* Sub-tabs & code blocks */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .subtab {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .subtab.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+    .code-wrap { position: relative; margin-top: 10px; }
     pre {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px;
+      padding: 14px;
       overflow-x: auto;
-      font-family: monospace;
       font-size: 12px;
       color: var(--text);
-      margin-top: 8px;
     }
-    ul { padding-left: 18px; color: var(--muted); margin-top: 8px; }
-    li { margin-bottom: 6px; }
-    strong { color: var(--text); }
-    .checklist label { display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; color: var(--text); font-size: 14px; }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .spec-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .spec-list li {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .spec-list li strong { color: var(--text); }
+
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: monospace;
+    }
+
+    .checklist { display: grid; gap: 10px; margin-top: 12px; }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--text); font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <img src="images/hero-banner.jpg" alt="Apex Terminal Pro Banner" />
-      <div class="hero-body">
-        <div>
-          <h1>Apex Terminal Pro — Interactive Docs Viewer</h1>
-          <p style="color: var(--muted); font-size: 14px;">Native Android MT5 Terminal • Kotlin + Jetpack Compose + Chaquopy Python 3.13</p>
-        </div>
-        <span class="badge">com.apexterminal.pro • SDK 35</span>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" data-route="overview">
+        <span class="brand-dot"></span>
+        <span>APEX TERMINAL PRO</span>
       </div>
-    </header>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-route="overview">Overview</button>
+        <button class="nav-btn" data-route="features">Features (6 Tabs)</button>
+        <button class="nav-btn" data-route="smc-engine">SMC &amp; Risk Engine</button>
+        <button class="nav-btn" data-route="architecture">Python Bridge</button>
+        <button class="nav-btn" data-route="build-apk">Codespaces &amp; APK</button>
+      </nav>
+    </div>
+  </header>
 
-    <nav class="tabs" id="docTabs">
-      <button class="tab-btn active" data-tab="chart">Chart &amp; SMC</button>
-      <button class="tab-btn" data-tab="journal">Auto Journal &amp; AI Coach</button>
-      <button class="tab-btn" data-tab="tools">Risk Tools &amp; Sessions</button>
-      <button class="tab-btn" data-tab="bridge">Python Bridge Fixes</button>
-      <button class="tab-btn" data-tab="codespaces">Codespaces + Copilot APK Guide</button>
-    </nav>
+  <main id="pageRoot"></main>
 
-    <section class="panel" id="tabContent"></section>
-  </div>
+  <footer>
+    Made with ❤️ by <a href="https://facebook.com/TamzidHossainPatowary" target="_blank" rel="noopener noreferrer">Tamzid Hossain Patowary</a> | TamzidoX Corporation
+  </footer>
 
   <script>
-    const DATA = {
-      chart: `
-        <div class="grid-2">
-          <div>
-            <h2>Interactive Native Compose Chart &amp; Non-Repainting SMC</h2>
-            <ul>
-              <li><strong>Touch Gestures:</strong> Pinch-to-zoom &amp; horizontal pan with <code>rememberUpdatedState</code>, live dashed Bid/Ask line, and right-side price axis.</li>
-              <li><strong>Custom Timeframes:</strong> Standard intervals plus <code>+ TF</code> builder (<code>2m, 3m, 7m, 10m, 45m, 2h, 6h</code>) aggregated into exact OHLCV buckets in Kotlin.</li>
-              <li><strong>Drawing Tools Rail:</strong> Crosshair, OHLC Magnet Snap, Trendline, H-Line, Fibonacci, Zone Box, Long/Short R:R, Undo &amp; Clear anchored to candle index + price.</li>
-              <li><strong>Strict Non-Repainting SMC:</strong> Evaluates strictly on closed bars (<code>0 .. size-2</code>) for BOS, CHoCH, Order Blocks, FVG, BSL/SSL Liquidity, 1:2.5 Entry Boxes, Dynamic Risk Auto-Trade, and Historical Backtester.</li>
-            </ul>
-          </div>
-          <img class="preview-img" src="images/chart-smc.jpg" alt="Chart and SMC Preview" />
-        </div>`,
-      journal: `
-        <div class="grid-2">
-          <div>
-            <h2>Automated Trading Journal, Analytics &amp; AI Coach</h2>
-            <ul>
-              <li><strong>Zero-Effort Auto Log:</strong> Detects closed positions between 3-second MT5 account syncs and logs Symbol, <code>[Timeframe]</code>, Duration, P&amp;L, and Win/Loss Reason.</li>
-              <li><strong>Multi-Period Analytics:</strong> Switch across <code>Daily / Weekly / Monthly / Yearly</code> windows for Win Rate, Profit Factor, Net P&amp;L, and Daily Profit Heatmap.</li>
-              <li><strong>AI Coach Diagnostics:</strong> Surfaces negative R:R skew, counter-trend 4H entries, unprotected positions, and strongest timeframe performance.</li>
-            </ul>
-          </div>
-          <img class="preview-img" src="images/journal-analytics.jpg" alt="Journal Analytics Preview" />
-        </div>`,
-      tools: `
-        <div class="grid-2">
-          <div>
-            <h2>Essential Risk &amp; Money Management Calculators</h2>
-            <ul>
-              <li><strong>Position Size Calculator:</strong> Computes exact lot size from Balance, Risk %, SL pips, and pip value with one-tap <em>Apply Lot to Chart</em>.</li>
-              <li><strong>Risk:Reward &amp; Breakeven:</strong> Pulls live Bid/Ask from the active symbol and calculates R:R + breakeven win rate.</li>
-              <li><strong>Compounding &amp; Drawdown Recovery:</strong> Shows 12-month compounding, 5/10/15 consecutive loss survival, and interactive recovery gain slider.</li>
-              <li><strong>Live Forex Sessions Clock:</strong> Real-time Asia/Dhaka (BST) &amp; UTC clocks with London–NY Overlap active indicator and A+ Pre-Trade Checklist.</li>
-            </ul>
-          </div>
-          <img class="preview-img" src="images/tools-risk.jpg" alt="Risk Tools Preview" />
-        </div>`,
-      bridge: `
-        <h2>Non-Blocking Chaquopy MT5 Python Bridge (<code>mt5_bridge.py</code>)</h2>
-        <ul>
-          <li><strong>_tick_lock vs _api_lock:</strong> <code>_ticks_fast()</code> reads <code>_latest_ticks</code> under <code>_tick_lock</code> without waiting for slow rates/account requests.</li>
-          <li><strong>Custom WebTerminal URL:</strong> <code>connect(server, login, password, url="")</code> passes <code>url=ws_url</code> to <code>MT5WebClient.login()</code>.</li>
-          <li><strong>Priority &amp; Dynamic Subscriptions:</strong> Prioritizes majors on login and auto-subscribes any tapped symbol inside <code>rates()</code>.</li>
-          <li><strong>Weekend Continuity:</strong> Intraday lookback uses <code>max(period * 1200, 60 * 72)</code>; daily/weekly uses <code>period * 500</code>.</li>
-          <li><strong>Fast Trade Execution:</strong> Removed redundant <code>load_symbols()</code> inside <code>_trade()</code>.</li>
-        </ul>
-        <pre>python3 -m unittest -v android/tests/test_mt5_bridge.py</pre>`,
-      codespaces: `
-        <h2>Build &amp; Download APK in GitHub Codespaces + Copilot</h2>
-        <div class="checklist">
-          <label><input type="checkbox" /> 1. Open repository on GitHub and launch <strong>Codespaces on main</strong> (<code>.devcontainer</code> installs JDK 21, SDK 35, Python 3.13).</label>
-          <label><input type="checkbox" /> 2. Ask <strong>GitHub Copilot Chat</strong> or run the terminal command below to test and build the APK.</label>
-          <label><input type="checkbox" /> 3. Right-click <code>android/app/build/outputs/apk/debug/app-debug.apk</code> &rarr; <strong>Download...</strong> (or grab it from GitHub Actions Artifacts).</label>
-          <label><input type="checkbox" /> 4. Install on Android (<code>arm64-v8a</code>) via file manager or <code>adb install -r app-debug.apk</code> and connect MT5.</label>
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+    const pageRoot = document.getElementById("pageRoot");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    function navigate(route) {
+      window.location.hash = route;
+      navLinks.classList.remove("open");
+      renderRoute(route);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-route]").forEach(el => {
+      el.addEventListener("click", () => navigate(el.dataset.route));
+    });
+
+    function renderOverview() {
+      return `
+        <div class="section-gap">
+          <section class="hero">
+            <img class="hero-img" src="images/hero-banner.jpg" alt="Apex Terminal Pro Illustrative Banner" />
+            <div class="hero-body">
+              <div class="badge-row">
+                <span class="badge green">Android SDK 35 • Min 26 • arm64-v8a</span>
+                <span class="badge blue">Kotlin 2.1.10 • Compose BOM 2025.05.00</span>
+                <span class="badge purple">Chaquopy 17.2.0 • Python 3.13</span>
+                <span class="badge green">8/8 MT5 Bridge Tests Passing</span>
+              </div>
+              <h1 class="hero-title">Institutional MetaTrader 5 Terminal — Built Natively for Android</h1>
+              <p class="hero-sub">
+                Apex Terminal Pro (<code>com.apexterminal.pro</code>) pairs a non-blocking Chaquopy Python 3.13 WebTerminal bridge with a high-FPS Obsidian Dark Jetpack Compose UI, non-repainting Smart Money Concepts, dynamic risk auto-execution, automated trade journaling, and pro calculators.
+              </p>
+              <div class="cta-row">
+                <button class="btn btn-primary" onclick="navigate('build-apk')">Build &amp; Download APK (Codespaces + Copilot)</button>
+                <button class="btn btn-elevated" onclick="navigate('features')">Explore All 6 Native Tabs</button>
+                <button class="btn btn-elevated" onclick="navigate('smc-engine')">Try Dynamic Lot &amp; SMC Simulator</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Illustrative UI Preview Gallery</h2>
+            <p class="caption" style="margin-top:4px;">Note: Styled concept previews matching the Obsidian Dark Compose theme. Build &amp; install <code>app-debug.apk</code> on an Android device to capture live phone screenshots.</p>
+            <div class="grid-3" style="margin-top:16px;">
+              <div class="shot-card">
+                <img src="images/chart-smc.jpg" alt="Chart and Non-Repainting SMC Preview" />
+                <strong>Chart &amp; Non-Repainting SMC</strong>
+                <span class="caption">Pinch/pan Canvas, Drawing Tools Rail, EMA 20/50/200, RSI(14), OB/FVG &amp; 1:2.5 Entry Boxes</span>
+              </div>
+              <div class="shot-card">
+                <img src="images/journal-analytics.jpg" alt="Automated Journal and AI Coach Preview" />
+                <strong>Auto Journal &amp; AI Coach</strong>
+                <span class="caption">Auto-captured closed trades, Duration, Daily/Weekly/Monthly/Yearly Heatmap &amp; Diagnostics</span>
+              </div>
+              <div class="shot-card">
+                <img src="images/tools-risk.jpg" alt="Risk Calculators and Live Sessions Preview" />
+                <strong>Risk Tools &amp; Live Sessions</strong>
+                <span class="caption">Position Size, R:R Breakeven, Drawdown Recovery Slider, Margin &amp; BST/UTC Clocks</span>
+              </div>
+            </div>
+          </section>
         </div>
-        <pre>python3 -m unittest -v android/tests/test_mt5_bridge.py
-cd android && ./gradlew assembleDebug</pre>`
+      `;
+    }
+
+    const FEATURE_TABS = {
+      quotes: `<h3>1. Quotes &amp; 2-Step Broker Connect</h3><ul class="spec-list"><li><strong>2-Step Connect Dialog:</strong> Step 1 searches servers &amp; recalls recent servers via <code>SavedAccountDetailsStore</code>; Step 2 takes Login ID, session-only Password (never stored), and optional <code>WebTerminal URL (wss://...)</code>.</li><li><strong>Strict Data Honesty:</strong> Disconnected sessions never fabricate prices, candles, or balances; real auth, server mismatch, timeout, and network errors display clearly.</li><li><strong>Quotes Watchlist:</strong> Searchable symbol list with live Bid, Ask, and Spread; tapping any row opens Chart and dynamically subscribes.</li></ul>`,
+      chart: `<h3>2. Interactive Compose Chart &amp; Drawing Rail</h3><ul class="spec-list"><li><strong>Touch Gestures:</strong> Smooth pinch-to-zoom &amp; horizontal pan (<code>detectTransformGestures</code> + <code>rememberUpdatedState</code>), right-side price axis, and dashed Live Bid/Ask price tag.</li><li><strong>Timeframes &amp; + TF Builder:</strong> Standard <code>1m..1d</code> intervals plus custom intervals (<code>2m, 3m, 7m, 10m, 45m, 2h, 6h</code>) aggregated into exact OHLCV buckets in Kotlin.</li><li><strong>Indicators &amp; Candle Styles:</strong> Candlesticks, Hollow, Heikin Ashi, EMA 20/50/200, Grid Lines, and RSI(14) sub-pane.</li><li><strong>9-Tool Drawing Rail:</strong> Crosshair, OHLC Magnet Snap, Trendline, H-Line, Fibonacci, Zone Box, Long/Short R:R, Undo, Clear anchored to candle index + price.</li></ul>`,
+      trade: `<h3>3. Trade &amp; Order Management</h3><ul class="spec-list"><li><strong>Account Summary Card:</strong> Balance, Equity, Margin, Free Margin, Margin Level, and Floating P/L.</li><li><strong>Open Positions &amp; Pending Orders:</strong> Tagged with originating <code>[Timeframe]</code> badge, live P&amp;L, one-tap Close/Cancel, and full New Order modal (Market/Limit/Stop + SL/TP).</li></ul>`,
+      history: `<h3>4. Live MT5 Deal History</h3><ul class="spec-list"><li><strong>Broker Deal Sync:</strong> Displays closed MT5 deals with ticket ID, side, lot volume, timestamp, and net profit/loss.</li><li><strong>One-Tap Journal Link:</strong> Jump directly from History to detailed trade breakdowns inside the Journal tab.</li></ul>`,
+      tools: `<h3>5. Essential Risk &amp; Money Management Tools</h3><ul class="spec-list"><li><strong>Position Size &amp; Risk Calculator:</strong> One-tap <em>Apply Lot to Chart</em> syncs recommended lot to the Quick Execution Dock.</li><li><strong>Risk:Reward &amp; Breakeven:</strong> One-tap <em>Pull Live Price</em> populates live Bid/Ask &amp; computes R:R + breakeven win rate.</li><li><strong>Compounding &amp; Loss Survival:</strong> 12-month compounding projection, 5/10/15 consecutive loss survival, and Drawdown Recovery slider.</li><li><strong>Live Forex Sessions Clock:</strong> Asia/Dhaka (BST) &amp; UTC clocks with London–NY Overlap badge + Pre-Trade A+ Checklist.</li></ul>`,
+      journal: `<h3>6. Automated Trading Journal &amp; AI Coach</h3><ul class="spec-list"><li><strong>Auto Log:</strong> Automatically detects closed positions between 3s polls and persists Symbol, <code>[Timeframe]</code>, Duration, P&amp;L, and Win/Loss Reason.</li><li><strong>Analytics:</strong> Daily / Weekly / Monthly / Yearly Win Rate, Profit Factor, Net P&amp;L, and Daily Profit Heatmap.</li><li><strong>AI Coach:</strong> Highlights R:R skew, counter-trend 4H entries, unprotected positions, and strongest timeframe performance.</li></ul>`
     };
 
-    const contentEl = document.getElementById("tabContent");
-    const buttons = document.querySelectorAll(".tab-btn");
-    function render(key) {
-      contentEl.innerHTML = DATA[key];
-      buttons.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
+    function renderFeatures() {
+      return `
+        <div class="section-gap">
+          <section class="card">
+            <h2>Explore All 6 Native Compose Tabs</h2>
+            <p class="caption" style="margin:6px 0 14px;">Click any tab below to inspect its exact Android implementation details.</p>
+            <div class="subtabs" id="featureSubtabs">
+              <button class="subtab active" data-ftab="quotes">Quotes &amp; Connect</button>
+              <button class="subtab" data-ftab="chart">Chart &amp; SMC</button>
+              <button class="subtab" data-ftab="trade">Trade</button>
+              <button class="subtab" data-ftab="history">History</button>
+              <button class="subtab" data-ftab="tools">Tools</button>
+              <button class="subtab" data-ftab="journal">Journal &amp; AI Coach</button>
+            </div>
+            <div id="featurePanel">${FEATURE_TABS.quotes}</div>
+          </section>
+        </div>
+      `;
     }
-    buttons.forEach(b => b.addEventListener("click", () => render(b.dataset.tab)));
-    render("chart");
+
+    function renderSmcEngine() {
+      return `
+        <div class="section-gap">
+          <section class="card">
+            <h2>Non-Repainting SMC Engine &amp; Dynamic Risk Auto-Trade</h2>
+            <ul class="spec-list">
+              <li><strong>Strictly Closed-Candle Analysis (<code>0 .. size - 2</code>):</strong> Live forming bar is excluded so BOS, CHoCH, Order Blocks, FVG, BSL/SSL Liquidity, and 1:2.5 Signal Boxes never repaint.</li>
+              <li><strong>Independent SMC Settings Switches:</strong> Toggle <em>SMC Structure &amp; Zones</em>, <em>SMC Entry Signal Boxes</em>, and <em>Auto-Trade Execution</em> independently (once per closed bar timestamp).</li>
+              <li><strong>Historical Backtester:</strong> Test across all loaded broker candles with configurable Capital, Risk %, Target R:R (1.5 / 2.0 / 2.5 / 3.0), Canvas Equity Curve, and clickable bar jump.</li>
+            </ul>
+          </section>
+          <section class="card">
+            <h3>Interactive Dynamic Auto-Trade Lot Simulator</h3>
+            <p class="caption">Mirrors <code>SmcEngine.computeDynamicLotSize()</code> used when SMC Auto-Trade Execution triggers.</p>
+            <div class="calc-grid">
+              <div class="field"><label>Account Equity ($)</label><input id="simEq" type="number" value="10000" /></div>
+              <div class="field"><label>Risk (%)</label><input id="simRisk" type="number" step="0.1" value="1.0" /></div>
+              <div class="field"><label>Stop Loss Distance (Pips)</label><input id="simSl" type="number" value="20" /></div>
+              <div class="field"><label>$/Pip (1.00 Lot)</label><input id="simPipVal" type="number" value="10" /></div>
+            </div>
+            <div class="metric-box" id="simResult"></div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderArchitecture() {
+      return `
+        <div class="section-gap">
+          <section class="card">
+            <h2>Non-Blocking Chaquopy Python Bridge &amp; Dual Coroutine Loops</h2>
+            <ul class="spec-list">
+              <li><strong>Tick Starvation Fix (<code>_tick_lock</code> vs <code>_api_lock</code>):</strong> <code>_ticks_fast()</code> reads cached <code>_latest_ticks</code> under <code>_tick_lock</code> without waiting for slow rates or account RPCs.</li>
+              <li><strong>400ms / 3s / 45s Decoupled Coroutines:</strong> 400ms fast tick loop updates live Bid/Ask and forming candle; 3s loop syncs rates, positions, and closed-trade diffs; 45s loop updates 4H bias.</li>
+              <li><strong>Custom URL &amp; Wheel Fallback:</strong> Passes optional <code>url=ws_url</code> to <code>MT5WebClient.login()</code>; supports offline-wheeled MT5 client with pure-Python <code>wss://</code> fallback.</li>
+              <li><strong>Weekend Chart Lookback &amp; Fast Execution:</strong> Fetches <code>max(period * 1200, 60 * 72)</code> intraday bars and removes redundant <code>load_symbols()</code> inside <code>_trade()</code>.</li>
+            </ul>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copy="python3 -m unittest -v android/tests/test_mt5_bridge.py">Copy</button>
+              <pre>python3 -m unittest -v android/tests/test_mt5_bridge.py</pre>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBuildApk() {
+      return `
+        <div class="section-gap">
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <h2>Build, Download &amp; Install APK via GitHub Codespaces + Copilot</h2>
+              <div class="subtabs" style="margin:0;">
+                <button class="subtab active" id="langEn">English</button>
+                <button class="subtab" id="langBn">বাংলা</button>
+              </div>
+            </div>
+            <div id="guideBody" style="margin-top:14px;"></div>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copy="python3 -m unittest -v android/tests/test_mt5_bridge.py && cd android && ./gradlew assembleDebug">Copy</button>
+              <pre>python3 -m unittest -v android/tests/test_mt5_bridge.py && cd android && ./gradlew assembleDebug</pre>
+            </div>
+            <h3 style="margin-top:18px;">Interactive Verification Checklist</h3>
+            <div class="checklist">
+              <label><input type="checkbox" /> 1. Launch GitHub Codespaces on <code>main</code> (auto-installs JDK 21, SDK 35, Python 3.13 &amp; Copilot).</label>
+              <label><input type="checkbox" /> 2. Run bridge unit tests &amp; build <code>app-debug.apk</code> using Copilot Chat or terminal (or download Artifact from GitHub Actions).</label>
+              <label><input type="checkbox" /> 3. Right-click <code>android/app/build/outputs/apk/debug/app-debug.apk</code> &rarr; Download &amp; install on Android (<code>arm64-v8a</code>).</label>
+              <label><input type="checkbox" /> 4. Connect MT5 (Server + Login + Password + optional <code>wss://</code> URL) and verify live quotes, chart SMC, tools, and journal.</label>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function wireDynamicHandlers(route) {
+      if (route === "features") {
+        const panel = document.getElementById("featurePanel");
+        document.querySelectorAll("#featureSubtabs .subtab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#featureSubtabs .subtab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            panel.innerHTML = FEATURE_TABS[btn.dataset.ftab];
+          });
+        });
+      }
+      if (route === "smc-engine") {
+        const updateCalc = () => {
+          const eq = Math.max(0, parseFloat(document.getElementById("simEq").value) || 0);
+          const rk = Math.min(20, Math.max(0.1, parseFloat(document.getElementById("simRisk").value) || 1));
+          const sl = Math.max(1, parseFloat(document.getElementById("simSl").value) || 20);
+          const pv = Math.max(0.1, parseFloat(document.getElementById("simPipVal").value) || 10);
+          const riskUsd = eq * (rk / 100);
+          const lot = Math.min(5, Math.max(0.01, Math.floor((riskUsd / (sl * pv)) * 100) / 100));
+          const tpUsd = riskUsd * 2.5;
+          document.getElementById("simResult").innerHTML = `
+            <span>Risk Amount: <strong style="color:var(--loss)">$${riskUsd.toFixed(2)}</strong></span>
+            <span>Computed Auto Lot: <strong style="color:var(--primary)">${lot.toFixed(2)}</strong></span>
+            <span>1:2.5 Target Profit: <strong style="color:var(--win)">+$${tpUsd.toFixed(2)}</strong></span>
+          `;
+        };
+        ["simEq", "simRisk", "simSl", "simPipVal"].forEach(id => {
+          document.getElementById(id).addEventListener("input", updateCalc);
+        });
+        updateCalc();
+      }
+      if (route === "build-apk") {
+        const body = document.getElementById("guideBody");
+        const enHtml = `<ul class="spec-list"><li><strong>Step 1 — Open Codespace:</strong> Click <code>&lt;&gt; Code</code> &rarr; <code>Codespaces</code> &rarr; <code>Create codespace on main</code>. Wait ~2–3 minutes for <code>.devcontainer/setup.sh</code>.</li><li><strong>Step 2 — Build with Copilot:</strong> Open Copilot Chat (<code>Ctrl+Alt+I</code>) and ask it to run the unit tests and <code>./gradlew assembleDebug</code>, or run the command below.</li><li><strong>Step 3 — Download APK:</strong> Right-click <code>android/app/build/outputs/apk/debug/app-debug.apk</code> &rarr; <strong>Download...</strong> (or grab <code>apex-terminal-pro-debug-apk</code> from the GitHub <strong>Actions</strong> tab).</li></ul>`;
+        const bnHtml = `<ul class="spec-list"><li><strong>ধাপ ১ — Codespaces খুলুন:</strong> GitHub রিপোজিটরিতে <code>&lt;&gt; Code</code> &rarr; <code>Codespaces</code> &rarr; <code>Create codespace on main</code> ক্লিক করুন। JDK 21, Android SDK 35 ও Python 3.13 অটো সেটআপ হবে।</li><li><strong>ধাপ ২ — Copilot দিয়ে APK বিল্ড:</strong> Copilot Chat (<code>Ctrl+Alt+I</code>) অথবা নিচের কমান্ড চালিয়ে <code>app-debug.apk</code> তৈরি করুন।</li><li><strong>ধাপ ৩ — Download ও Install:</strong> <code>android/app/build/outputs/apk/debug/app-debug.apk</code> রাইট-ক্লিক করে Download করুন (অথবা GitHub Actions থেকে Artifact নিন) এবং অ্যান্ড্রয়েড ফোনে ইনস্টল করুন।</li></ul>`;
+        const btnEn = document.getElementById("langEn");
+        const btnBn = document.getElementById("langBn");
+        const setLang = (lang) => {
+          btnEn.classList.toggle("active", lang === "en");
+          btnBn.classList.toggle("active", lang === "bn");
+          body.innerHTML = lang === "en" ? enHtml : bnHtml;
+        };
+        btnEn.addEventListener("click", () => setLang("en"));
+        btnBn.addEventListener("click", () => setLang("bn"));
+        setLang("en");
+      }
+      document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.dataset.copy);
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+        });
+      });
+    }
+
+    function renderRoute(rawRoute) {
+      const route = ["overview", "features", "smc-engine", "architecture", "build-apk"].includes(rawRoute)
+        ? rawRoute
+        : "overview";
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.route === route);
+      });
+      if (route === "overview") pageRoot.innerHTML = renderOverview();
+      else if (route === "features") pageRoot.innerHTML = renderFeatures();
+      else if (route === "smc-engine") pageRoot.innerHTML = renderSmcEngine();
+      else if (route === "architecture") pageRoot.innerHTML = renderArchitecture();
+      else pageRoot.innerHTML = renderBuildApk();
+      wireDynamicHandlers(route);
+    }
+
+    const initialHash = window.location.hash.replace("#", "") || "overview";
+    renderRoute(initialHash);
+    window.addEventListener("hashchange", () => {
+      renderRoute(window.location.hash.replace("#", "") || "overview");
+    });
   </script>
 </body>
 </html>

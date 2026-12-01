@@ -1,6 +1,13 @@
-# Apex Terminal Pro — Technical Architecture & Interactive Diagrams
+<div align="center">
 
-This document details the threading model, non-blocking MT5 Python bridge, closed-candle SMC state machine, and automatic trade journaling pipeline.
+# ⚡ Technical Architecture & Python Bridge — Apex Terminal Pro
+
+| [🏠 Overview](../README.md) | [📱 Features & 6 Tabs](FEATURES.md) | [⚡ Architecture & Bridge](ARCHITECTURE.md) | [🧠 SMC & Backtester](SMC_ENGINE.md) | [🚀 Codespaces & APK Guide](CODESPACES_APK.md) | [🌐 Interactive Web Docs](index.html) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+
+</div>
+
+---
 
 ## 1. Lock Separation & Decoupled Sync Loops
 
@@ -45,10 +52,18 @@ flowchart LR
     H --> I["trade() once per barTime (no load_symbols)"]
 ```
 
-## 3. Repository Layout
+## 3. Critical Reliability Fixes Implemented
 
-- `android/app/src/main/python/mt5_bridge.py` — Non-blocking Chaquopy bridge + `BuiltinMT5WebClient` fallback
-- `android/tests/test_mt5_bridge.py` — Unit tests verifying `url` pass-through, lock non-blocking, priority/dynamic subscriptions, weekend lookback, and trade latency
-- `android/app/src/main/java/com/apexterminal/pro/` — Kotlin + Jetpack Compose application (`MainActivity`, `MainViewModel`, `Mt5Repository`, `SmcEngine`, `TimeframeAggregator`, `SavedAccountDetailsStore`, `ApexTerminalChart`, `ToolsAndJournalTabs`, `ApexTerminalApp`)
-- `.devcontainer/` — One-click GitHub Codespaces environment with JDK 21, Android SDK 35, Python 3.13, and Copilot
-- `.github/workflows/android-apk.yml` — Automated CI unit test & downloadable `app-debug.apk` builder
+- **No Tick Starvation**: `_ticks_fast()` only acquires `_tick_lock` to snapshot `_latest_ticks`, never waiting on `_api_lock`.
+- **Priority & Dynamic Subscriptions**: Prioritizes major Forex/Metals/Crypto symbols on login and dynamically calls `subscribe_symbols([symbol])` inside `_rates()` if missing.
+- **Weekend Continuity**: `_compute_lookback_minutes()` fetches `max(period * 1200, 60 * 72)` for intraday and `period * 500` for daily/weekly bars.
+- **Low-Latency Execution**: `_trade()` eliminates redundant `load_symbols()` calls.
+- **Custom WebTerminal Endpoint**: `connect(server, login, password, url="")` forwards `url=ws_url` cleanly to `MT5WebClient.login()`.
+
+---
+
+<div align="center">
+
+Made with ❤️ by [Tamzid Hossain Patowary](https://facebook.com/TamzidHossainPatowary) | TamzidoX Corporation
+
+</div>
