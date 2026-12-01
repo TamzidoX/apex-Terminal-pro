@@ -18,7 +18,20 @@
 | [🏠 Overview](README.md) | [📱 Features & 6 Tabs](docs/FEATURES.md) | [⚡ Architecture & Bridge](docs/ARCHITECTURE.md) | [🧠 SMC & Backtester](docs/SMC_ENGINE.md) | [🚀 Codespaces & APK Guide](docs/CODESPACES_APK.md) | [🌐 Interactive Web Docs](docs/index.html) |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 
-> **Tip:** Enable **GitHub Pages** (`Settings -> Pages -> Deploy from branch: main -> /docs`) to browse [`docs/index.html`](docs/index.html) as a live, responsive, multi-page Official Website for Apex Terminal Pro.
+---
+
+> ### ⚡ 1-Click Automatic APK Build, Direct Download & Live Website Open
+>
+> | Action | How It Works Inside This GitHub Repository |
+> | :--- | :--- |
+> | **1. Auto-Build APK (1-Click)** | Every push to `main` automatically runs [`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml). You can also trigger it anytime in 1 click via **Actions → Build & Release Android Debug APK → Run workflow**. |
+> | **2. Direct Download `app-debug.apk`** | Once the workflow finishes (~3–4 min), open **Releases → `latest-apk` → `app-debug.apk`** on the right sidebar of this repo to download the installable `arm64-v8a` APK directly (no ZIP extraction needed!), or grab it from **Actions → Artifacts → `apex-terminal-pro-debug-apk`**. |
+> | **3. Live Open (Interactive Docs Site)** | Enable **Settings → Pages → Source: `GitHub Actions`** once; [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) deploys [`docs/index.html`](docs/index.html) live at `https://<YOUR_USERNAME>.github.io/apex-terminal-pro/`. |
+> | **4. Live Open (Android App)** | *Note:* Web browsers cannot execute native `.apk` binaries directly—download `app-debug.apk` from **Releases** onto your Android 8.0+ phone and tap **Install** to launch **Apex Terminal Pro** live, or launch **Codespaces** (`.devcontainer/`) to build/run via `adb install -r app-debug.apk`. |
+
+> **বাংলায় সংক্ষেপে (১-ক্লিকে অটো APK বিল্ড, ডাউনলোড ও লাইভ ওপেন):**
+> - **১-ক্লিক অটো APK বিল্ড ও ডাউনলোড:** রিপোজিটরির **Actions → Build & Release Android Debug APK → Run workflow** চাপুন (অথবা প্রতি push-এ অটো বিল্ড হবে)। বিল্ড শেষ হলে রিপোজিটরির ডান পাশের **Releases → `latest-apk` → `app-debug.apk`**-এ ক্লিক করলেই সরাসরি ইনস্টলযোগ্য `.apk` ডাউনলোড হয়ে যাবে।
+> - **সরাসরি Live Website ওপেন:** রিপোজিটরির **Settings → Pages → Source: `GitHub Actions`** সিলেক্ট করলে `docs/index.html` লাইভ ওয়েবসাইট (`https://<YOUR_USERNAME>.github.io/apex-terminal-pro/`) হিসেবে ওপেন হবে। আর আসল অ্যান্ড্রয়েড অ্যাপটি লাইভ চালাতে **Releases** থেকে `app-debug.apk` ডাউনলোড করে ফোনে ইনস্টল করুন।
 
 </div>
 

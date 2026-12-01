@@ -37,12 +37,12 @@ This repository ships with `.devcontainer/devcontainer.json` and `.devcontainer/
 
 ---
 
-## Option 2: Zero-Setup Download from GitHub Actions
+## Option 2: 1-Click Auto-Build & Direct Download from GitHub Releases / Actions
 
-`.github/workflows/android-apk.yml` builds the APK automatically on every push to `main`:
-1. Go to your repository's **Actions** tab on GitHub.
-2. Click **Build Android Debug APK** (or trigger manually via **Run workflow**).
-3. Download the **`apex-terminal-pro-debug-apk`** ZIP under **Artifacts**, extract `app-debug.apk`, and install on your Android device.
+`.github/workflows/android-apk.yml` automatically tests, builds, and publishes `app-debug.apk` on every push to `main` (or manual 1-click trigger):
+1. Go to **Actions → Build & Release Android Debug APK → Run workflow** (or simply push to `main`).
+2. Once green, download **`app-debug.apk`** directly from **Releases → `latest-apk`** on the repository sidebar (no ZIP needed!), or download `apex-terminal-pro-debug-apk` under **Artifacts**.
+3. For the live interactive documentation website, set **Settings → Pages → Source: `GitHub Actions`** once and `.github/workflows/deploy-pages.yml` will publish `docs/index.html` automatically.
 
 ---
 

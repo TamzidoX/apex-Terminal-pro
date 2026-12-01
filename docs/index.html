@@ -462,7 +462,7 @@
         <div class="section-gap">
           <section class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <h2>Build, Download &amp; Install APK via GitHub Codespaces + Copilot</h2>
+              <h2>1-Click APK Build, Direct Download &amp; Live Website</h2>
               <div class="subtabs" style="margin:0;">
                 <button class="subtab active" id="langEn">English</button>
                 <button class="subtab" id="langBn">বাংলা</button>
@@ -475,10 +475,10 @@
             </div>
             <h3 style="margin-top:18px;">Interactive Verification Checklist</h3>
             <div class="checklist">
-              <label><input type="checkbox" /> 1. Launch GitHub Codespaces on <code>main</code> (auto-installs JDK 21, SDK 35, Python 3.13 &amp; Copilot).</label>
-              <label><input type="checkbox" /> 2. Run bridge unit tests &amp; build <code>app-debug.apk</code> using Copilot Chat or terminal (or download Artifact from GitHub Actions).</label>
-              <label><input type="checkbox" /> 3. Right-click <code>android/app/build/outputs/apk/debug/app-debug.apk</code> &rarr; Download &amp; install on Android (<code>arm64-v8a</code>).</label>
-              <label><input type="checkbox" /> 4. Connect MT5 (Server + Login + Password + optional <code>wss://</code> URL) and verify live quotes, chart SMC, tools, and journal.</label>
+              <label><input type="checkbox" /> 1. Trigger <strong>Actions &rarr; Build &amp; Release Android Debug APK &rarr; Run workflow</strong> (or push to <code>main</code>).</label>
+              <label><input type="checkbox" /> 2. Download <code>app-debug.apk</code> directly from <strong>Releases &rarr; <code>latest-apk</code></strong> (no login or zip extraction needed), or build via Codespaces + Copilot.</label>
+              <label><input type="checkbox" /> 3. Enable <strong>Settings &rarr; Pages &rarr; Source: GitHub Actions</strong> to open this interactive site live via <code>deploy-pages.yml</code>.</label>
+              <label><input type="checkbox" /> 4. Install <code>app-debug.apk</code> on Android (<code>arm64-v8a</code>), connect MT5 (Server + Login + Password + optional <code>wss://</code> URL), and verify live data.</label>
             </div>
           </section>
         </div>
@@ -518,8 +518,8 @@
       }
       if (route === "build-apk") {
         const body = document.getElementById("guideBody");
-        const enHtml = `<ul class="spec-list"><li><strong>Step 1 — Open Codespace:</strong> Click <code>&lt;&gt; Code</code> &rarr; <code>Codespaces</code> &rarr; <code>Create codespace on main</code>. Wait ~2–3 minutes for <code>.devcontainer/setup.sh</code>.</li><li><strong>Step 2 — Build with Copilot:</strong> Open Copilot Chat (<code>Ctrl+Alt+I</code>) and ask it to run the unit tests and <code>./gradlew assembleDebug</code>, or run the command below.</li><li><strong>Step 3 — Download APK:</strong> Right-click <code>android/app/build/outputs/apk/debug/app-debug.apk</code> &rarr; <strong>Download...</strong> (or grab <code>apex-terminal-pro-debug-apk</code> from the GitHub <strong>Actions</strong> tab).</li></ul>`;
-        const bnHtml = `<ul class="spec-list"><li><strong>ধাপ ১ — Codespaces খুলুন:</strong> GitHub রিপোজিটরিতে <code>&lt;&gt; Code</code> &rarr; <code>Codespaces</code> &rarr; <code>Create codespace on main</code> ক্লিক করুন। JDK 21, Android SDK 35 ও Python 3.13 অটো সেটআপ হবে।</li><li><strong>ধাপ ২ — Copilot দিয়ে APK বিল্ড:</strong> Copilot Chat (<code>Ctrl+Alt+I</code>) অথবা নিচের কমান্ড চালিয়ে <code>app-debug.apk</code> তৈরি করুন।</li><li><strong>ধাপ ৩ — Download ও Install:</strong> <code>android/app/build/outputs/apk/debug/app-debug.apk</code> রাইট-ক্লিক করে Download করুন (অথবা GitHub Actions থেকে Artifact নিন) এবং অ্যান্ড্রয়েড ফোনে ইনস্টল করুন।</li></ul>`;
+        const enHtml = `<ul class="spec-list"><li><strong>1-Click Cloud APK Build &amp; Direct Download:</strong> Open <strong>Actions &rarr; Build &amp; Release Android Debug APK &rarr; Run workflow</strong> (auto-runs on push). Once finished, grab <code>app-debug.apk</code> directly under <strong>Releases &rarr; <code>latest-apk</code></strong> — no zip extraction required.</li><li><strong>1-Click Live Website (GitHub Pages):</strong> Set <strong>Settings &rarr; Pages &rarr; Source: GitHub Actions</strong> so <code>.github/workflows/deploy-pages.yml</code> publishes <code>docs/</code> live on the web. <em>(Note: Live Android APK execution requires installing <code>app-debug.apk</code> on Android; browsers run this interactive doc site.)</em></li><li><strong>GitHub Codespaces + Copilot:</strong> Click <code>&lt;&gt; Code</code> &rarr; <code>Codespaces</code> &rarr; <code>Create codespace on main</code>, wait ~2–3 minutes for <code>.devcontainer/setup.sh</code>, and run Copilot Chat (<code>Ctrl+Alt+I</code>) or the Gradle command below.</li></ul>`;
+        const bnHtml = `<ul class="spec-list"><li><strong>১-ক্লিক ক্লাউড APK বিল্ড ও সরাসরি Download:</strong> GitHub রিপোজিটরির <strong>Actions &rarr; Build &amp; Release Android Debug APK &rarr; Run workflow</strong> ক্লিক করুন (Push করলেও অটো চলে)। বিল্ড শেষ হলে <strong>Releases &rarr; <code>latest-apk</code></strong> থেকে সরাসরি <code>app-debug.apk</code> ডাউনলোড করুন।</li><li><strong>১-ক্লিক Live ওয়েবসাইট ওপেন:</strong> <strong>Settings &rarr; Pages &rarr; Source: GitHub Actions</strong> অন করলে <code>deploy-pages.yml</code> দিয়ে এই অফিসিয়াল সাইট সরাসরি লাইভ ওপেন হবে। <em>(লাইভ অ্যাপ চালাতে ফোনে <code>app-debug.apk</code> ইনস্টল করতে হবে, কারণ ব্রাউজারে Android APK চলে না।)</em></li><li><strong>Codespaces + Copilot:</strong> <code>&lt;&gt; Code</code> &rarr; <code>Codespaces</code> ওপেন করে নিচের কমান্ড অথবা Copilot Chat দিয়েও লোকালে APK বিল্ড করে Download করতে পারবেন।</li></ul>`;
         const btnEn = document.getElementById("langEn");
         const btnBn = document.getElementById("langBn");
         const setLang = (lang) => {
