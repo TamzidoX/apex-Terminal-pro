@@ -1,0 +1,6 @@
+{
+  "name": "Apex Terminal Pro",
+  "description": "Native Android MetaTrader 5 trading terminal with Jetpack Compose, Chaquopy Python bridge, non-repainting SMC analysis, backtesting, and automated trading journal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
